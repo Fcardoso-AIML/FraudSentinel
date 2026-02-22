@@ -1,0 +1,16 @@
+# Python cache and virtual env
+__pycache__/
+*.pyc
+.venv/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# MLflow and local artifacts
+mlruns/
+artifacts/
+data/
+*.zip
+
+# Personal project notes (local only)
+PROJECT_LEARNING_NOTES.md
