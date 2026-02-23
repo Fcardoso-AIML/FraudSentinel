@@ -37,7 +37,7 @@ class ScoreResponse(BaseModel):
     results: list[ScoreItem]
 
 
-app = FastAPI(title="IoT Anomaly Detection API", version="1.1.0")
+app = FastAPI(title="Financial Fraud Detection & Monitoring Platform API", version="1.2.0")
 RUNTIME: dict[str, Any] = {}
 
 
@@ -45,7 +45,7 @@ RUNTIME: dict[str, Any] = {}
 def startup_event() -> None:
     """Load model artifacts once when API starts, preferring MLflow-selected best run."""
 
-    tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "file:/app/mlruns")
+    tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "file:mlruns")
     experiment_name = os.getenv("MLFLOW_EXPERIMENT_NAME", "iot_anomaly_iso_optuna")
     primary_metric = os.getenv("MLFLOW_PRIMARY_METRIC", "val_pr_auc")
     use_mlflow_selector = os.getenv("SELECT_MODEL_FROM_MLFLOW", "1").lower() in {"1", "true", "yes"}

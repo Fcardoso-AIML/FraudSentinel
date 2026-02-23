@@ -33,7 +33,7 @@ EXPOSE 7860
 
 # Liveness check endpoint.
 HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
-  CMD curl -f http://127.0.0.1:${PORT}/health || exit 1
+  CMD curl -f http://127.0.0.1:${PORT}/_stcore/health || exit 1
 
-# Start FastAPI API server.
-CMD ["sh", "-c", "uvicorn src.api.main:app --host 0.0.0.0 --port ${PORT}"]
+# Start Streamlit app.
+CMD ["sh", "-c", "streamlit run streamlit_app.py --server.port=${PORT} --server.address=0.0.0.0"]

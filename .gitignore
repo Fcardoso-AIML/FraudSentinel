@@ -8,7 +8,6 @@ __pycache__/
 
 # MLflow and local artifacts
 mlruns/
-artifacts/
 data/
 *.zip
 
